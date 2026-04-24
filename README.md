@@ -1,66 +1,134 @@
-# TP5 — Système de Recherche d'Information (SRI)
+# 🔍 Mini Search Engine — Information Retrieval System
 
-## Structure du projet
+> A modular Information Retrieval System built in Python, supporting multi-format document indexing across **10 retrieval models** — from Boolean logic to vector space similarity.
+
+---
+
+## ✨ Features
+
+- 📄 **Multi-format indexing** — PDF, TXT, HTML, DOCX
+- ⚖️ **TF-IDF weighting** with an inverted index
+- 🔎 **10 retrieval models** across 3 families
+- 📊 **Ranked results** in descending relevance order
+- 🖍️ **Query term highlighting** in results
+- 🗂️ **Filter by document type**
+- 📂 **Direct document opening** from the GUI
+- 🖥️ **Graphical interface** built with Tkinter
+
+---
+
+## 🧠 Retrieval Models
+
+### Boolean
+| Model | Description |
+|-------|-------------|
+| Classic Boolean | AND / OR / NOT operators on an inverted index |
+| Extended Boolean | Partial matching with soft Boolean operators |
+
+### Fuzzy Logic
+| Model | Description |
+|-------|-------------|
+| Łukasiewicz | Fuzzy complement, union and intersection |
+| Kraft | Weighted fuzzy retrieval with threshold control |
+
+### Vector Space
+| Model | Description |
+|-------|-------------|
+| Cosine Similarity | Angle between document and query vectors |
+| Dice Coefficient | 2 · \|A∩B\| / (\|A\| + \|B\|) |
+| Jaccard | \|A∩B\| / \|A∪B\| |
+| Overlap | \|A∩B\| / min(\|A\|, \|B\|) |
+| Euclidean Distance | L2 norm between TF-IDF vectors |
+| Dot Product | Raw inner product of term weight vectors |
+
+---
+
+## 🏗️ Architecture
+
+The system follows a **3-layer architecture**:
 
 ```
-TP5_MINI_PROJET/
-├── indexation/
-│   ├── extracteur.py     # Extraction texte PDF, TXT, HTML, DOCX
-│   ├── preprocesseur.py  # Tokenisation, suppression stopwords
-│   └── indexeur.py       # Calcul TF-IDF, index inversé
-├── modeles/
-│   └── modeles.py        # Tous les modèles de recherche
-├── interface/
-│   └── app.py            # Interface graphique Tkinter
-├── collections/          # Vos documents (PDF, TXT, HTML, DOCX)
-├── moteur.py             # Moteur de recherche
-├── main.py               # Point d'entrée
-└── README.md
+┌─────────────────────────────────────┐
+│          Interface Layer            │  ← Tkinter GUI
+│   search bar · filters · results    │
+├─────────────────────────────────────┤
+│            Model Layer              │  ← Scoring functions
+│   Boolean · Fuzzy · Vector Space    │
+├─────────────────────────────────────┤
+│           Indexing Layer            │  ← Text pipeline
+│  extract → tokenize → TF-IDF index  │
+└─────────────────────────────────────┘
 ```
 
-## Installation des dépendances
+---
+
+## 📁 Project Structure
+
+```
+project/
+│
+├── indexation/          # Text extraction, preprocessing, indexing
+│   ├── extraction.py    # PDF, TXT, HTML, DOCX parsers
+│   ├── preprocessing.py # Tokenization & stopword removal
+│   └── indexing.py      # TF-IDF computation & inverted index
+│
+├── modeles/             # Retrieval model implementations
+│   ├── boolean.py       # Classic & Extended Boolean
+│   ├── fuzzy.py         # Łukasiewicz & Kraft
+│   └── vector.py        # Cosine, Dice, Jaccard, Overlap, Euclidean, Dot
+│
+├── interface/           # Tkinter GUI components
+│
+├── moteur.py            # Search engine core
+└── main.py              # Entry point
+```
+
+---
+
+## 🛠️ Installation
+
+**Prerequisites:** Python 3.8+
 
 ```bash
 pip install PyPDF2 python-docx nltk
 ```
 
-## Lancement
+You may also need to download NLTK data:
+
+```python
+import nltk
+nltk.download('stopwords')
+nltk.download('punkt')
+```
+
+---
+
+## ▶️ Run
 
 ```bash
-# Copier vos documents dans collections/ OU
-# Copier TP2-Indexation-main/pdfs-main ici
-
 python main.py
 ```
 
-## Modèles de recherche implémentés
+---
 
-| Catégorie        | Modèle            | Description                         |
-|------------------|-------------------|-------------------------------------|
-| Booléen classique| Booléen classique | ET strict (tous les termes présents)|
-| Booléen étendu   | Booléen étendu    | p-norm avec p=2                     |
-| Flou             | Lukasiewicz       | Produit/somme probabiliste          |
-| Flou             | Kraft             | Min/Max (min-max flou)              |
-| Vectoriel        | Cosinus           | Similarité cosinus TF-IDF           |
-| Vectoriel        | Dice              | Coefficient de Dice                 |
-| Vectoriel        | Jaccard           | Coefficient de Jaccard              |
-| Vectoriel        | Overlap           | Taux de recouvrement                |
-| Vectoriel        | Euclidienne       | Distance euclidienne inversée       |
-| Vectoriel        | Produit scalaire  | Dot product normalisé               |
+## 🛠️ Technologies
 
-## Fonctionnalités
+- **Python 3** — core language
+- **PyPDF2** — PDF text extraction
+- **python-docx** — DOCX parsing
+- **NLTK** — tokenization & stopwords
+- **Tkinter** — graphical user interface
 
-- Indexation multi-format : PDF, TXT, HTML, DOCX
-- 10 modèles de recherche sélectionnables via boutons radio
-- Résultats triés par score décroissant
-- **Bonus : Surlignage des termes** dans les extraits de contenu
-- Filtre par type de document (PDF / TXT / HTML / DOCX)
-- Ouverture directe du document depuis l'interface
-- Barre de pertinence visuelle pour chaque résultat
+---
 
-## Architecture
+## 🚀 Roadmap
 
-Le système suit une architecture modulaire en 3 couches :
-1. **Indexation** : extraction → prétraitement → calcul TF-IDF
-2. **Modèles** : calcul du score pour chaque (document, requête)
-3. **Interface** : affichage interactif avec Tkinter
+- [ ] Add **BM25** ranking model
+- [ ] Improve preprocessing with **stemming & lemmatization**
+- [ ] Deploy as a **Flask web application**
+
+---
+
+## 📄 License
+
+MIT — feel free to use, modify, and distribute.
